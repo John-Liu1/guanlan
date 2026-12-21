@@ -1,6 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.8 / Android 1.2.14。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.9 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## 1.1.9 / Android 1.2.15（2026-12-21）
+
+- **两段式直播源解析（server.mjs resolveGame + app.js pollPartial）**：候选探测改为先到先返，首个可播线路立刻返回并开播，其余线路在后台继续探测；前端 3 秒后无感拉取完整列表并保持当前播放线路。
+- **线路记忆与冷却（app.js）**：`gl-last:<id>` 记住上次播放成功的线路并优先使用；`gl-fail:<id>` 记录失败，10 分钟内失败 2 次的线路冷却 10 分钟；自动换线跳过冷却线路。
+- **网络自适应（app.js）**：按 `navigator.connection.downlink × 0.75` 选初始清晰度（max 档）；播放中缓冲余量连续 2 次低于 2.5 秒无感降到自适应 45 秒。
+- **状态兜底（server.mjs effState）**：官方状态为 pre 但开赛时间已过 2 分钟 → 视为 in；中场 `halftime` 只取说明文案，不再强制把状态判成 in。
+- **服务稳定性（server.mjs）**：Chrome 解析服务 30 秒自检（连续 2 次不在自动拉起 ensureChrome）；探测/请求超时统一 8 秒；统计/榜单 JSON 磁盘缓存（`cache/stats.json`）。
+- **体验（app.js / MainActivity.java / desktop main.js）**：赛程空态区分「休赛期/未开赛」；安卓返回键先关弹层/退一级；桌面启动时把桌面/开始菜单 .lnk 同步到当前 exe；更新提示选「稍后」本次运行不再提示同版本。
 
 ## 1.1.8 / Android 1.2.14（2026-12-21）
 
