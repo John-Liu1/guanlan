@@ -1,6 +1,14 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.7 / Android 1.2.13。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.8 / Android 1.2.14。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## 1.1.8 / Android 1.2.14（2026-12-21）
+
+- **抖音 NFL 直播源修复（server.mjs）**
+  - 页面里有两处 `roomInfo`：前一处是空占位 `{}`，真正带 `room` 的数据在后面。旧解析读到空占位 → status=0 → 抖音线路永远不出。
+  - 改为优先匹配 `"roomInfo":{"room":{`，解析 `status` / `title`（8KB 窗口）；从 `web_rid ... anchor.nickname` 取账号名「NFL超级碗」。
+  - 出线条件：`status=2`（直播中）；标题命中双方队名，或标题含 `NFL / 橄榄球 / 超级碗`；线路名 `抖音 · <房间标题 16 字>`，取 `FULL_HD1 → HD1 → SD1 → SD2`。
+  - 非直播时段（status 4）不出线，避免放错内容；抖音 NFL 版权场次由官方号 @NFL超级碗（`live.douyin.com/NFLSuperBowl`）直播。
 
 ## 1.1.7 / Android 1.2.13（2026-12-21）
 
