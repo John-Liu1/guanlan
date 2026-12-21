@@ -1,6 +1,11 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.9 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.10 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## 1.1.10 / Android 1.2.15（2026-12-21）
+
+- **电脑版应用内更新 400 修复（desktop/main.js）**：根因是更新下载只走 Electron net.fetch（Chromium 系统代理，本机 Clash 节点偶发 connect timeout 时返回 400 / 连接关闭），4 条线路同时失败。修复：`netJson` / `downloadFile` 改为「Node 直连（globalThis.fetch，不走代理）→ Electron net.fetch（走系统代理）」两条通道各试一次；下载线路新增 gh-proxy.org、hk.gh-proxy.com 镜像；失败时日志记录 HTTP 状态与响应前 120 字摘要。
+- Android 1.2.15 未变更。
 
 ## 1.1.9 / Android 1.2.15（2026-12-21）
 
