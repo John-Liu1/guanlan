@@ -1,6 +1,12 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.16。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## Android 1.2.16（2026-12-22）
+
+- 安卓应用内全屏改为页面内全屏（`.video-wrap.is-full` 铺满屏幕 + 原生桥 `GuanlanNative.setFullscreen` 切横屏/全屏），录屏与退出全屏按钮全程保留在画面上。
+- 隐藏视频原生控件里的全屏按钮（`::-webkit-media-controls-fullscreen-button`），避免进入不带录屏按钮的原生全屏。
+- 安卓返回键在全屏时先退出全屏，再关播放器。
 
 ## 1.1.11 / Android 1.2.15（2026-12-22）
 
