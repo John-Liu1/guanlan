@@ -1,6 +1,13 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.16。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.17。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## Android 1.2.17（2026-12-22）
+
+- 修复安卓点视频原生控件里的全屏键进入原生全屏后，网页被盖住（录屏、⛶ 按钮全部消失，回不了竖屏）的问题。
+- MainActivity.onShowCustomView 不再播放原生全屏：立刻 onCustomViewHidden() 并调用网页钩子 `__glAndroidNativeFs()` 切到页面内全屏。
+- app.js onFsChange：安卓下检测到非 wrapper 的原生全屏元素 → exitFullscreen() 后 setPseudoFullscreen(true)。
+- 结果：进入全屏 = 页面内横屏铺满，录屏与退出全屏（⛶）按钮保留；点 ⛶ 或按返回键回竖屏。
 
 ## Android 1.2.16（2026-12-22）
 
