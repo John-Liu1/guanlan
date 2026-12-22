@@ -1,6 +1,12 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.10 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.15。发布页：https://github.com/John-Liu1/guanlan/releases
+
+## 1.1.11 / Android 1.2.15（2026-12-22）
+
+- `GuanlanCore.exe` 补打观澜 logo 图标（rcedit --set-icon 填入 build/icon.ico），不再显示 Electron 默认原子图标。
+- `syncShortcuts()` 快捷方式图标改指向带 logo 的启动器 `观澜.exe`；比对 target + icon，旧快捷方式下次启动自动纠正。
+- Android 1.2.15 未变更。
 
 ## 1.1.10 / Android 1.2.15（2026-12-21）
 
