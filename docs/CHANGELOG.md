@@ -1,8 +1,12 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.2 / Android 1.4.0。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.3 / Android 1.4.1。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.3 / Android 1.4.1（2026-12-28）
+
+- 去掉顶部搜索框（#game-search / #search-clear）及搜索过滤、空态文案、5000ms 同步定时器
+- 赛程页工具条只保留「⏰ 我的预约」筛选按钮
 ## 1.2.2 / Android 1.4.0（2026-12-28）
 
 - 收藏功能移除，改为「预约」：未开赛的比赛卡片按钮显示「⏰ 预约」，已预约显示「✓ 已预约」，点击可预约/取消（localStorage gl-reserves）
