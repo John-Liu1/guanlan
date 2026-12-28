@@ -1,8 +1,13 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.3 / Android 1.4.1。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.4 / Android 1.4.2。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.4 / Android 1.4.2（2026-12-28）
+
+- 去掉「隐藏比分」开关与相关逻辑（menuState.hideScores / applyHideScores / change 监听 / localStorage hideScores / .hide-scores CSS 失效）
+- 「⏰ 我的预约」筛选按钮（#btn-fav-only）从独立 .gl-tools 行移入 .m-bar，位于日期条右侧（原隐藏比分位置）；.m-bar .m-reserve-btn 样式适配桌面与 ≤720px
+- 检查脚本 check.mjs 更新为「搜索框已移除」断言
 ## 1.2.3 / Android 1.4.1（2026-12-28）
 
 - 去掉顶部搜索框（#game-search / #search-clear）及搜索过滤、空态文案、5000ms 同步定时器
