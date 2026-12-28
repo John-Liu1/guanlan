@@ -2,6 +2,15 @@
 
 > 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.17。发布页：https://github.com/John-Liu1/guanlan/releases
 
+
+## 1.2.1 / Android 1.3.1（2026-12-28）
+
+- 安卓 1.3.1：新增 KeepAliveService 前台保活服务（播放/录屏期间常驻低优先级通知，降低切后台被系统回收 WebView 的概率）
+- 安卓 1.3.1：新增画中画（播放中按 Home 键自动进入 PiP；设置面板「进入画中画」按钮手动触发；录屏时不进 PiP）
+- 安卓 1.3.1：原生诊断（设备型号、Android API、ABI、versionName/versionCode、服务地址、保活运行中、播放/录屏状态、PiP 支持）合并进设置与诊断面板
+- 桌面 1.2.1：修复设置面板「开机自动启动」动作名（autostart → set-autostart）与字段（enabled）不匹配导致开关无效
+- 工程化：新增 scripts/check.mjs 与 npm run check（语法检查 + 19 项集成断言，全部通过）
+- 工程化：android/build_apk.ps1 不传 -Version 时自动把 versionName 补丁号 +1、versionCode +1 并写回 AndroidManifest.xml 并按其命名 APK
 ## 1.2.0 / Android 1.3.0（2026-12-28）
 
 - 新增搜索（比赛/球队）、收藏球队（开赛前提醒）
