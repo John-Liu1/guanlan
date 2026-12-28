@@ -1,8 +1,16 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.1.11 / Android 1.2.17。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.2 / Android 1.4.0。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.2 / Android 1.4.0（2026-12-28）
+
+- 收藏功能移除，改为「预约」：未开赛的比赛卡片按钮显示「⏰ 预约」，已预约显示「✓ 已预约」，点击可预约/取消（localStorage gl-reserves）
+- 预约的比赛开赛时提醒：状态变为进行中或到达开赛时间后触发一次应用内提示 + 系统通知 + 震动；已开赛/已结束或过期 6 小时后自动移除预约
+- 开赛后卡片按钮自动变回「▶ 观看」并可点击进直播；已结束仍禁用「比赛已结束，暂无直播」
+- 顶部筛选按钮改为「⏰ 我的预约 N」，只显示已预约的比赛；卡片上的收藏星标移除，旧收藏数据不再使用
+- 安卓 1.4.0（versionCode 23）：新增 GuanlanNative.remindAt / cancelRemind，AlarmManager 精确定时 + RemindReceiver 系统通知（点击回到观澜），退出后台也能提醒；新增 SCHEDULE_EXACT_ALARM 权限声明与 POST_NOTIFICATIONS 运行时申请
+- 桌面 1.2.2：安装包与服务端版本号更新（同一套前端预约逻辑）
 ## 1.2.1 / Android 1.3.1（2026-12-28）
 
 - 安卓 1.3.1：新增 KeepAliveService 前台保活服务（播放/录屏期间常驻低优先级通知，降低切后台被系统回收 WebView 的概率）
