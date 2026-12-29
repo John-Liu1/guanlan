@@ -1,8 +1,18 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.5 / Android 1.4.3。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.6 / Android 1.4.4。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.6 / Android 1.4.4（2026-12-29）
+
+- 修复电脑版钴蓝主题日历点不出来：cobalt.css `.m-month-wrap` 的 `overflow:hidden` 裁剪了 `.m-cal-pop`，改为 `overflow:visible`；CDP 实测桌面日历可翻月、点格选日期并收起
+- 手机端 #tabs 改为整行满宽 40px 可横向滑动（scroll-snap），motion.js syncTabsActive 在切换页签时把 active 页签滚动到居中，胶囊滑块同步；三个页签均分 116px
+- 手机端联赛条 #league-bar / #league-bar-stats 改为单行 nowrap 横滑并隐藏滚动条，renderLeagueBar 后调用 centerActiveChip 自动居中当前项（实测点击 FIBA世界杯 scrollLeft=124）
+- 手机端日历：cobalt.css 移动块重排（宽 min(100vw-20px,340px)、cell 39px、隐藏 GAMES 改为「场」、保留场次蓝点、今日红色日号/选中蓝底）；positionCalPop 按真实高度决定上方/下方定位并确保不超出视口，renderCalendar 末尾重排；initCalSwipe 支持左右滑动换月（阈值 44px、900ms）
+- 主题强制默认钴蓝：index.html 头部内联脚本与 app.js initTheme 改用 gl-theme-v2，并删除旧 gl-theme；无偏好时默认 cobalt（旧用户刷新即进入钴蓝）
+- 钴蓝页刷新按钮恢复：cobalt.css 移动块 #btn-refresh 由 display:none 改为 inline-flex
+- 构建：desktop 1.2.6 安装包（148,537,856 B，sha256 8ff95be258b174dded81d5a369504ef5b23cf98bcb4726f4cef6f21314515a73，payload-1.2.6.zip 148,383,500 B）；Android 1.4.4（versionCode 27，123,510,234 B，sha256 d6cb0b18308b29a09560bdc9cfa538cc97ebe3887a1ec3ecf212af29c30798ba）
+- 验证：桌面 1440×900 日历 rect [192,259,400,488] 可点击翻月选中；手机 390×844 钴蓝默认、刷新可见、页签满宽、联赛条单行横滑居中、日历 rect [10,298,340,361] 完整显示并可左右滑动从 2026-12 到 2027-01；静默安装 _t126 INSTALL_OK（111 文件）
 ## 1.2.5 / Android 1.4.3（2026-12-29）
 
 主题「钴蓝球场」（Cobalt Court）：新增 public/cobalt.css，所有规则挂在 html[data-theme="cobalt"]，内置 Bebas Neue / Barlow Condensed 字体（public/fonts），覆盖顶栏渐变、刊头、tab 胶囊、日期条、赛况 ticker、卡片、观看/预约按钮、本场之星浅蓝侧栏、日历/统计/设置弹层及移动端适配
