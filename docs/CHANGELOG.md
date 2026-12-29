@@ -1,8 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.6 / Android 1.4.4。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.7 / Android 1.4.5。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.7 / Android 1.4.5（2026-12-29）
+
+- 手机端日历固定不随页面滑动：calOpen 打开时通过 calMountForViewport() 把 #m-cal-pop 从 .m-cal-wrap 移到 document.body（移动端 ≤720px），position:fixed 相对视口定位；桌面端保持原父容器 absolute 定位（resize 跨断点时自动迁移）
+- 打开期间给 html 与 body 加 .cal-lock：style.css 新增 `html.cal-lock, html.cal-lock body{overflow:hidden !important; overscroll-behavior:none}`，页面后台不可滚动；关闭/选日期/掉出后 calOpen(false) 自动解除并恢复滚动
+- 关闭逻辑修正：document 点击外部关闭时忽略 #m-cal-pop 内部（节点移到 body 后不再属于 #m-cal-wrap）
+- CDP 验证（390×844）：打开后 parent=BODY、pos=fixed、rect [10,298,340,361]；在日历上上下滑 6 次与日历下方滑页面 scrollY 均保持 0、rect 不变；水平滑动切到 2027年1月；关闭后 lock 移除，页面可正常滚动到 scrollY=804；桌面 1440×900 打开 parent=m-month-wrap、pos=absolute、点击选日期正常
+- 构建：桌面 1.2.7 安装包（148,538,368 B，sha256 7aed0570fe03fb39826ef0a7ce35c1d3f9a0efc621624f705e1fbc330bdd8b10，payload-1.2.7.zip 148,383,936 B）；Android 1.4.5（versionCode 28，123,510,234 B，sha256 3c9b0bcca9b08bb4ed021e156cefb1e80fe8e16b27aedb72b2d484f3355e4f2c）；静默安装 _t127 INSTALL_OK（111 文件）
 ## 1.2.6 / Android 1.4.4（2026-12-29）
 
 - 修复电脑版钴蓝主题日历点不出来：cobalt.css `.m-month-wrap` 的 `overflow:hidden` 裁剪了 `.m-cal-pop`，改为 `overflow:visible`；CDP 实测桌面日历可翻月、点格选日期并收起
