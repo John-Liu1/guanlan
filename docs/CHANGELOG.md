@@ -1,8 +1,13 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.4 / Android 1.4.2。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.5 / Android 1.4.3。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.5 / Android 1.4.3（2026-12-29）
+
+主题「钴蓝球场」（Cobalt Court）：新增 public/cobalt.css，所有规则挂在 html[data-theme="cobalt"]，内置 Bebas Neue / Barlow Condensed 字体（public/fonts），覆盖顶栏渐变、刊头、tab 胶囊、日期条、赛况 ticker、卡片、观看/预约按钮、本场之星浅蓝侧栏、日历/统计/设置弹层及移动端适配
+- index.html 默认 data-theme="cobalt"，主题初始化默认为钴蓝，主题按钮循环顺序 钴蓝 → 素雅 → 国风 → 赛博（修复从素雅主题切换卡住的问题）
+- 桌面 1.2.5 安装包（148,536,320 B，sha256 7232b618f7145fd930da3a684013153375a7027fd119a126df11b48eaadbd1bb）；Android 1.4.3（versionCode 26，123,506,138 B，sha256 a70c2734c3a2e0fa6542043cba86e1cdf0af0f7f740f1e5ceef5e78784748069）
 ## 1.2.4 / Android 1.4.2（2026-12-28）
 
 - 去掉「隐藏比分」开关与相关逻辑（menuState.hideScores / applyHideScores / change 监听 / localStorage hideScores / .hide-scores CSS 失效）
