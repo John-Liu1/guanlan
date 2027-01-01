@@ -1,8 +1,17 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.0 / Android 1.4.8。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.1 / Android 1.4.9。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.1 / Android 1.4.9（2027-01-01）
+
+- 转播中心（桌面 ≥721px）按运动项目/联赛联动：basket 使用「最高个人得分/最大分差/单场最高总分」与 NBA/CBA 场均得分榜+积分榜；soccer 使用「最多进球/单场最高总进球」、联赛积分榜与主客队赛前排名；NFL 使用「最高个人码数（码）/最大分差/单场最高总分」与 AFC/NFC 分区排名；首屏标题、标签、状态文案、统计口径随运动切换
+- 切换运动/联赛时立即进入「正在载入 X 赛程…」占位并清空上一项的头图/右栏/战报/卡片，异步请求返回后校验当前联赛 key 才应用，修复选足球仍显示 NBA、选 NFL 显示英超残留的问题
+- 品牌区 .brand-logo 恢复显示原「观澜」logo（38×38），移除 ::before 的蓝色六边形「观」字标
+- 新增 renderSig：15 秒轮询数据未变化时不重绘转播中心 DOM，修复头图动画反复重播导致的闪烁；切换联赛/预约变化/数据变化才重绘
+- 足球/NFL 头图数据：完场取 /api/box 的 stars（进球/助攻、码数/达阵），未开赛取 /api/soccer/standings 或 /api/nfl/standings 的榜首展示「联赛榜首/分区榜首」
+- CDP 验证（1440×900）：NBA 头图 Donovan Mitchell 42 分、场均得分+积分榜；切英超约 3s 完成，头图「今日 7 场待开赛」，卡片「英超 · 赛前 Everton 第14名 · Leeds United 第5名」，右栏联赛积分榜 Arsenal 41 分 + 我的预约 3 场；切西甲显示 Barcelona 51 分；切 NFL 头图「今夜 1 场战罢」、最高个人码数 410 码、Joe Burrow 本场之星、右栏 AFC/NFC 分区排名 + 我的预约，卡片 Joe Burrow 410码 4TD；16 秒后头图 DOM 节点与文本保持不变（不重播），pageErrors 0；scripts/check.mjs ALL CHECKS PASSED
+- 构建：桌面 1.3.1 安装包 163678208 B（sha256 51fd18e44006acfb6ff5d27d83af7f025ebacbb3c7c6c7d1308127b8464114f9，payload-1.3.1.zip 163523854 B）；Android 1.4.9（versionCode 32，138663235 B，sha256 723464118978a078352ec281e9e5ccb8b8ecd67859064bec182d3f34171bc7b0）；静默安装 _t131 INSTALL_OK（131 文件，含 studio.js 新逻辑）
 ## 1.3.0 / Android 1.4.8（2027-01-01）
 
 - 电脑端（≥721px）接入「观澜 BROADCAST STUDIO 转播中心」：public/studio.css + public/studio.js + public/studio-players/ 20 位球星头像 + public/fonts/NotoSansSC.ttf；index.html 条件加载 studio.css 并引入 studio.js；app.js 保留既有 DOM 作为逻辑数据源，studio 层只读渲染/代理操作（不重复请求业务源）
