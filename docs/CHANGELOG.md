@@ -1,8 +1,16 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.8 / Android 1.4.6。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.9 / Android 1.4.7。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.9 / Android 1.4.7（2027-01-01）
+
+- 我的预约面板（#resv-layer / #resv-panel）：右上角「我的预约」打开，汇总 localStorage gl-reserves 中所有日期、所有联赛的预约，按开赛时间升序（无时间置后）；每条显示日期/星期/时间、联赛标签、对阵、取消预约按钮；点击条目按记录的 league（旧记录按 id 推断）跳到对应 tab / 联赛 / 日期并高亮该场（.g-card.focus-flash 1.6s）；取消后角标与「我的预约 N」同步更新；空态给出引导
+- 电脑端：日期条右侧 #btn-fav-only 改为浅蓝胶囊按钮（h 38px、r 12px、#F3F7FF 底 / #1548D4 字、书签 SVG + 「我的预约」+ 深蓝数字徽标，0 也显示）；手机端保留 36×36 圆形书签按钮（#EEF1F5 底 / 黑色图标），有预约时右上角显示角标（.has）
+- 手机端日期条 initDateSwipe：在 #date-bar 上左滑（dx<0）→ 下一周（selectDate(+7)），右滑 → 上一周（selectDate(-7)）；阈值 |dx|≥40 且 |dx|>|dy|*1.4、dt<900ms；与 ‹ › 按钮 disabled 状态同步；捕获 click 阻止滑动后误选日期；touch-action:pan-y + touchmove preventDefault 防止被浏览器当成返回手势
+- 手机端侧滑关闭浮层 initEdgeSwipe：从屏幕左右边缘 34px 内向内滑，跟手 translate3d 移动 .player-box / #pc-body / .settings-box / #resv-panel，半透明遮罩跟随；松手位移 ≥ min(96px, vw*26%) 或速度 >0.45 则关闭对应浮层（closePlayer / closePlayerCard / closeSettings / closeResvPanel），否则回弹；全屏播放时禁用；优先顺序 resv-layer → settings → player-card → player；__glBack 与 Escape 同样优先关闭设置/预约面板；不退出 App
+- CDP 验证（_t_resv.mjs，1440×900 与 390×844 touch 模拟）：桌面按钮「我的预约 3」131×38 圆角 12px；面板 580×372 居中 3 条跨日期（英超/NFL/西甲）按时间排序；点第一条跳到足球-英超-2027-01-02 并高亮；取消后剩 2 条且角标=2；手机按钮 36×36 白底圆角 50%；日期条左滑 01-01→01-08、右滑回 01-01；面板底部抽屉 rect [0,467,390,377] 贴底、3 条队名完整两行换行；左缘右滑关闭预约/卡片，右缘左滑关闭设置，直播层侧滑隐藏，__glBack 依次关闭设置/预约，浏览器 URL 仍为 127.0.0.1:5178；控制台错误 0
+- 构建：桌面 1.2.9 安装包（148,527,616 B，sha256 78a666226f567279fac8214824b5852eeea259939070a622ea1e45c3d72745e2，payload-1.2.9.zip 148,372,954 B）；Android 1.4.7（versionCode 30，123,497,660 B，sha256 11f2582d79a4def09537db3127815450226c7d512a5b5a91a145c3688fce7ef6，APP_VER 12）；静默安装 _t129 INSTALL_OK（107 文件，cobalt.css 含 .resv-layer、app.js 含 initEdgeSwipe）；scripts/check.mjs ALL CHECKS PASSED
 ## 1.2.8 / Android 1.4.6（2027-01-01）
 
 - 只保留钴蓝球场主题：移除 public/ink.css、public/cyber.css、public/bg-art-ink.svg、public/bg-art-cyber.svg；index.html 不再加载 ink/cyber 样式、删除 #btn-theme 主题切换按钮；app.js 删除 initTheme 循环逻辑，固定 data-theme="cobalt" 并清理 gl-theme / gl-theme-v2 旧偏好
