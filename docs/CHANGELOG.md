@@ -1,8 +1,16 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.9 / Android 1.4.7。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.0 / Android 1.4.8。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.0 / Android 1.4.8（2027-01-01）
+
+- 电脑端（≥721px）接入「观澜 BROADCAST STUDIO 转播中心」：public/studio.css + public/studio.js + public/studio-players/ 20 位球星头像 + public/fonts/NotoSansSC.ttf；index.html 条件加载 studio.css 并引入 studio.js；app.js 保留既有 DOM 作为逻辑数据源，studio 层只读渲染/代理操作（不重复请求业务源）
+- 顶部状态栏：ON AIR 呼吸点 + 实时北京时间时钟 + 横向滚动的实时/当日比分条；今日主题头图按联赛与状态生成主题色与标题，赛后展示完场数/最高个人得分/最大分差/单场最高总分，赛季得分王/ MVP 头像与数据卡，待开赛展示倒计时与预约引导；SCORE FEED 比分战报流自动滚动；今日战报卡片列出全部比赛并保留预约/观看/技术统计按钮；右栏为接下来可预约比赛、场均得分榜、东西部积分榜
+- 电脑端「我的预约」按钮改为 40×40 圆形书签图标（与手机端同款），角标数字显示预约场次；点击打开跨日期汇总面板（所有日期、所有联赛的预约按开赛时间排序，可取消，点条目跳回对应联赛与日期并高亮）
+- 手机端日期条修复：恢复两侧 ‹ › 箭头（cobalt.css .m-arrow 从 display:none 改为可见按钮样式），重写 initDateSwipe（Pointer Events 优先 + touch 兜底，setPointerCapture、左滑下一周/右滑上一周、日历弹层左右滑换月，箭头与滑动状态同步）
+- CDP 验证：1440×900 转播中心主题 cobalt 加载无报错，顶部状态栏/头图/SCORE FEED/今日战报 9 场/右栏三块（接下来 6 场、场均得分 5 人、积分榜 8 队）正常，预约按钮 40×40 圆形，点击预约加入/取消与跨日期面板 4 条联动正常，技术统计弹层可打开；1024×768 布局两栏协调；390×844 手机端原生卡片 9 张、圆形书签 36×36、日期条左右滑动在 2027-01-01 与 2027-01-08 之间切换正常、日历弹层左右滑换月正常
+- 构建：桌面 1.3.0 安装包 163,675,648 B（sha256 aa23737dfea2f42b24c544d5f04214908ffec4520dfe152eb206507c4d5f74b5，payload-1.3.0.zip 163,520,926 B）；Android 1.4.8（versionCode 31，138,663,235 B，sha256 12b8ddebd10fecd3e63b9dc7c43b1617c83757bfa2aa33588b841ceb7fe4ae0e，APP_VER 13）；静默安装 _t130 INSTALL_OK（131 文件，含 studio.js/studio.css/studio-players 20 张/NotoSansSC.ttf，app.asar 版本 1.3.0）；APK 69 项含 studio 资源；scripts/check.mjs ALL CHECKS PASSED
 ## 1.2.9 / Android 1.4.7（2027-01-01）
 
 - 我的预约面板（#resv-layer / #resv-panel）：右上角「我的预约」打开，汇总 localStorage gl-reserves 中所有日期、所有联赛的预约，按开赛时间升序（无时间置后）；每条显示日期/星期/时间、联赛标签、对阵、取消预约按钮；点击条目按记录的 league（旧记录按 id 推断）跳到对应 tab / 联赛 / 日期并高亮该场（.g-card.focus-flash 1.6s）；取消后角标与「我的预约 N」同步更新；空态给出引导
