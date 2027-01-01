@@ -45,13 +45,10 @@
 - 足球/篮球/NFL 联赛积分榜、赛季领先榜、NBA 球队排名与球员数据榜
 - **对阵图**：季后赛/淘汰赛晋级树（NBA、欧冠、世界杯、欧洲杯、奥运男篮，出现淘汰赛时自动显示）
 
-### 🎨 三套主题
+### 🎨 主题：钴蓝球场
 
-- **素雅**（默认）：明亮球馆风，篮球场蓝图底纹
-- **国风**：宣纸、山水、朱印、飞鸟
-- **赛博**：霓虹网格、线框球体、HUD
-
-右上角主题按钮一键循环切换，记忆在本地。
+- 全站统一为**钴蓝球场**主题（钴蓝顶栏、Bebas Neue 刊头、蓝色日期条、橙色观看按钮、浅蓝本场之星侧栏）
+- 原「素雅 / 国风 / 赛博」三套主题与右上角主题切换按钮已移除，手机端与电脑端一致，不再保存主题偏好
 
 ### 📱 多端
 
@@ -69,7 +66,7 @@
 
 ## 截图
 
-### 桌面端（素雅主题）
+### 桌面端（钴蓝球场主题）
 
 <table>
 <tr>
@@ -91,15 +88,6 @@
 <td width="32%"><img src="docs/shots/mobile-home.jpg" alt="手机端赛程"></td>
 <td width="32%"><img src="docs/shots/mobile-calendar.jpg" alt="手机端日历"></td>
 <td width="32%"><img src="docs/shots/mobile-stats.jpg" alt="手机端技术统计"></td>
-</tr>
-</table>
-
-### 主题
-
-<table>
-<tr>
-<td width="50%"><img src="docs/shots/home-ink.jpg" alt="国风主题"></td>
-<td width="50%"><img src="docs/shots/home-cyber.jpg" alt="赛博主题"></td>
 </tr>
 </table>
 
@@ -161,7 +149,7 @@ GUANLAN_TUNNEL=1
 | 重新获取线路 | 重新探测所有线路 |
 | 录屏 / 全屏 | 录屏保存到相册/视频目录；全屏手机自动横屏 |
 | ⚙（手机端） | 设置：服务器地址、检查更新、恢复内置服务 |
-| 主题按钮 | 素雅 / 国风 / 赛博 循环切换 |
+| 书签图标（我的预约） | 只看已预约的比赛，右上角角标显示预约场次；未预约时点卡片上的「预约」添加 |
 | ⟳（右上角） | 刷新赛程 |
 
 ---
@@ -248,7 +236,7 @@ A：设环境变量 `PORT=8899` 后重新启动服务，或关闭占用端口的
 
 - **服务端**：单文件 `server.mjs`（Node 24，ESM，仅用 `node:*` 内置模块）+ `bracket.mjs`（淘汰赛推演）
 - **前端**：原生 JS/CSS（无构建步骤）；`public/vendor/hls.min.js` 本地加载
-- **主题**：`tokens.css` 变量 + `design.css`（素雅）/ `ink.css`（国风）/ `cyber.css`（赛博）+ `motion.css`
+- **主题**：唯一主题钴蓝球场：`tokens.css` 变量 + `design.css` + `cobalt.css` + `motion.css`
 - **桌面端**：Electron 43，`desktop/main.js` 负责启动内置服务、窗口、更新与退出
 - **Android**：原生 Java WebView 壳，`libnode.so`（nodejs-mobile）跑同一份 `server.mjs`，通过 `http://127.0.0.1:5178` 访问
 - **安装器**：`desktop/custom-installer/installer.cs`（C# WinForms 单文件安装向导，自解压 payload、写快捷方式与卸载注册表）
@@ -302,6 +290,7 @@ pwsh -File android/build_apk.ps1 -Version 1.2.x   # 输出 android/Guanlan-x.y.x
 
 | 版本 | 内容 |
 | --- | --- |
+| 1.2.8 / Android 1.4.6 | 删除素雅 / 国风 / 赛博三套主题与右上角主题切换按钮，只保留钴蓝球场；「我的预约」筛选按钮改为浅灰圆形底 + 黑色书签线框图标（选中为钴蓝底白色书签），预约场次以右上角角标显示，手机端与电脑端同步 |
 | 1.2.7 / Android 1.4.5 | 手机端日历固定：节点挂到 body 改 fixed 定位，打开期间锁住页面滚动、不再跟随页面滑动（桌面日历不受影响） |
 | 1.2.6 / Android 1.4.4 | 修复电脑版日历被卡片遮挡；手机篮球/足球/NFL 页签满宽可横滑并居中；手机联赛条单行横滑自动居中；手机日历紧凑完整+左右滑动换月；钴蓝强制默认（gl-theme-v2）；钴蓝页刷新按钮恢复 |
 | 1.2.5 / Android 1.4.3 | 新主题「钴蓝球场」设为默认：钴蓝顶栏、Bebas Neue 刊头、蓝色日期条、橙色观看按钮、浅蓝本场之星侧栏；主题按钮按 钴蓝→素雅→国风→赛博 循环 |
