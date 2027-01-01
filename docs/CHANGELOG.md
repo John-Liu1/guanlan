@@ -1,8 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.2.7 / Android 1.4.5。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.2.8 / Android 1.4.6。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.2.8 / Android 1.4.6（2027-01-01）
+
+- 只保留钴蓝球场主题：移除 public/ink.css、public/cyber.css、public/bg-art-ink.svg、public/bg-art-cyber.svg；index.html 不再加载 ink/cyber 样式、删除 #btn-theme 主题切换按钮；app.js 删除 initTheme 循环逻辑，固定 data-theme="cobalt" 并清理 gl-theme / gl-theme-v2 旧偏好
+- 「我的预约」筛选按钮改为书签线框图标：桌面端与手机端共用 #btn-fav-only（浅灰圆形底 #EEF1F5、1px #E3E8F0 描边、18px 黑色书签线框 SVG）；只看预约激活时为钴蓝渐变圆形 + 白色书签；角标 .resv-badge 只显示已预约场次数（0 时隐藏）；aria-label / title 同步说明当前状态
+- 手机端布局：圆形书签按钮 38px 位于日期条第一行右侧（原「⏰ 我的预约 N」文字按钮移除），日期条 7 天完整显示；空筛选提示文案改为「点右上角书签图标关闭我的预约筛选」
+- CDP 验证：旧 localStorage gl-theme/gl-theme-v2 设为 cyber 后加载仍为 cobalt 且旧键清空；样式表仅 tokens/style/motion/design/cobalt 5 个；#btn-theme 不存在；390×844 与 1440×900 按钮 rect 均 38×38、border-radius 50%、背景 rgb(238,241,245)、18px 书签 SVG；预约后角标 1、aria-label「我的预约（1 场）」；点击筛选后按钮变钴蓝渐变底白图标、aria-pressed=true
+- 构建：桌面 1.2.8 安装包（148,521,984 B，sha256 147906ab9db8a8c15b3fa3b96b6b0affff6c19e7ce88fc47d0d179b0e25bdabf，payload-1.2.8.zip）；Android 1.4.6（versionCode 29，123,493,564 B，sha256 4b826ab346d12c2f78a74952338d420c06d61e7d24f680cc5515ffeacffe6cc0，APP_VER 11）；静默安装 _t128 INSTALL_OK（107 文件，public 内无 ink/cyber 文件）；scripts/check.mjs ALL CHECKS PASSED
 ## 1.2.7 / Android 1.4.5（2026-12-29）
 
 - 手机端日历固定不随页面滑动：calOpen 打开时通过 calMountForViewport() 把 #m-cal-pop 从 .m-cal-wrap 移到 document.body（移动端 ≤720px），position:fixed 相对视口定位；桌面端保持原父容器 absolute 定位（resize 跨断点时自动迁移）
