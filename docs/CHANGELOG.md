@@ -1,8 +1,14 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.1 / Android 1.4.9。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.2 / Android 1.4.10。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.2 / Android 1.4.10（2027-01-02）
+
+- 修复手机端日期条（周日期条）点不动：initDateSwipe 在 pointerdown 时调用 wrap.setPointerCapture，导致随后的 pointerup/click 被重定向到外层 .m-week-wrap，按钮自身的 click 不触发；改为按下只记录起点，只有 pointermove 横向位移 >7px 且明显横向时才 setPointerCapture 并 preventDefault，pointerup/pointercancel 监听移到 window
+- 效果：点任意日期、两侧 ‹ › 箭头、整周左右滑动切换上一周/下一周、日历弹层换月全部可用；滑动时不会误选日期
+- CDP 手机 390×844 触摸测试（Input.dispatchTouchEvent）：点 2026-12-27 → state.date=2026-12-27 且 active 同步；点下一周箭头 → 2027-01-03（周 01-03~01-09）；点 2027-01-04 → 选中；左滑 → 2027-01-11；右滑 → 2027-01-04；pageErrors 0
+- 构建：桌面 1.3.2 安装包 163678720 B（sha256 4db88092a795b6ea0e5adc2367d6ad47dfc134c64f93ce2bd9c4dee07ccb9630，payload-1.3.2.zip 163524025 B）；Android 1.4.10（versionCode 33，138663235 B，sha256 31725ab07eb1d90bd13944ef94af527020a2ab74524870376feb1af669f4eef6，APP_VER 15）；静默安装 _t132 INSTALL_OK（131 文件，含修复版 app.js）
 ## 1.3.1 / Android 1.4.9（2027-01-01）
 
 - 转播中心（桌面 ≥721px）按运动项目/联赛联动：basket 使用「最高个人得分/最大分差/单场最高总分」与 NBA/CBA 场均得分榜+积分榜；soccer 使用「最多进球/单场最高总进球」、联赛积分榜与主客队赛前排名；NFL 使用「最高个人码数（码）/最大分差/单场最高总分」与 AFC/NFC 分区排名；首屏标题、标签、状态文案、统计口径随运动切换
