@@ -1,7 +1,14 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.9 / Android 1.4.17。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.9 / Android 1.4.18。发布页：https://github.com/John-Liu1/guanlan/releases
 
+
+## Android 1.4.18（2027-01-02）
+
+- 手机日历改回白底：cobalt.css 末尾新增 @media (max-width:720px) 覆盖，仅手机端 #m-cal-pop 容器改回 #fff、深色文字、浅色边框/阴影，桌面保持不变；CDP 390×844 实测背景 rgb(255,255,255)、无背景图、文字 rgb(11,27,62)，截图 shots/m_calendar_white_1418.png。
+- 移除投屏：删除 public/index.html 的 #cast-btn、app.js 的 __glCastResult 与 cast-btn 绑定、MainActivity 的 Bridge.castStart/pushCast/castResult、CastHelper.java；Manifest 去掉 ACCESS_WIFI_STATE/CHANGE_WIFI_MULTICAST_STATE/NEARBY_WIFI_DEVICES；bridge.cpp 的 GL_BIND 改回 127.0.0.1 并重编 nodebridge.so（50448 B，无 0.0.0.0 字符串）。
+- 修复画中画点了没反应：根因是 Manifest 把 android:supportsPictureInPicture="true" 写在 <application> 上而未写在 <activity android:name=".MainActivity"> 上，系统不把 MainActivity 视为支持 PiP，enterPipNow 抛异常被吞；现移到 MainActivity 活动声明（aapt2 xmltree 验证 supportsPictureInPicture=true 在 MainActivity 下），enterPipNow 检查系统 FEATURE_PICTURE_IN_PICTURE，失败时回调 window.__glPipFail 弹出提示；录屏中点击给出「录屏中不能进入画中画」提示。
+- 构建：Android 1.4.18（versionCode 41，versionName 1.4.18，138,687,880 B，sha256 23020356e96026cdad25ad466d03022e4d0d25076bc1a8e7f7800e164ce522ad，v3 签名通过）；权限仅 INTERNET/ACCESS_NETWORK_STATE/REQUEST_INSTALL_PACKAGES/FOREGROUND_SERVICE/FOREGROUND_SERVICE_MEDIA_PLAYBACK/POST_NOTIFICATIONS/SCHEDULE_EXACT_ALARM；dex 无 CastHelper/castStart，assets/public/app.js 含 __glPipFail 且无 castStart/cast-btn，assets/public/cobalt.css 含手机白底覆盖；桌面 1.3.9 不变。
 
 ## 1.3.9 / Android 1.4.17（2027-01-02）
 
