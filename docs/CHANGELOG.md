@@ -1,8 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.4 / Android 1.4.12。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.5 / Android 1.4.13。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.5 / Android 1.4.13（2027-01-02）
+
+- 日历弹层可读性修复：根因是桌面 .s-deck 的 transform 动画形成层叠上下文，日历（z-index 400）被后绘制的半透明比赛列表叠住；改为所有宽度都 append 到 document.body、position:fixed、z-index:600、纯色 #0E1A2E 不透明背景、去掉 backdrop-filter，并在 positionCalPop 里按月份按钮位置夹紧到视口内（放不下时上翻或内部滚动）；实测 1440×1000 深色不透明、中心命中 BUTTON.mc-cell、390×844 移动端 rect [10,278,340,377] 正常
+- 移除转播中心右栏「接下来 UP NEXT」：public/studio.js renderRail 去掉 railUpPanel(games) 调用（保留 .st-up 样式给预约面板复用）；桌面实测 #studio-rail 无 .st-up-list 与「接下来」文案
+- README 更新：简介/功能新增电脑端「观澜 · 转播中心 BROADCAST STUDIO」、我的预约、全网发现源；截图全部换新（docs/shots/studio-home.jpg、studio-calendar.jpg、studio-stats.jpg、studio-player.jpg、mobile-home.jpg、mobile-calendar.jpg、mobile-stats.jpg），旧图从仓库删除；安装包大小与 Android 架构说明同步
+- 验证：node --check public/app.js / studio.js 通过；CDP 1440×900 截取转播中心首页/日历/技术统计/播放器（88看球 · 线路Q1 1080p 正在播放 NBA 火箭 vs 独行侠）与 390×844 手机端首页/日历/技术统计；node scripts/check.mjs ALL CHECKS PASSED
+- 构建：桌面 1.3.5 安装包 163691520 B（sha256 5ea629bddebedee08cb66f3593f61221ba03f09f222e50125be3b9c7ef647504，payload-1.3.5.zip 163536841 B，静默安装 _t135 INSTALL_OK 132 文件，lib/version.mjs APP_VERSION=1.3.5）；Android 1.4.13（versionCode 36，138679688 B，sha256 24a7b44517561030475ce46336f65502245b5a3d42b370959a169b2c7c3ab9d6，v3 签名通过，APK assets 含 app.js/studio.js/cobalt.css 最新版）
 ## 1.3.4 / Android 1.4.12（2027-01-02）
 
 - 转播中心直播卡状态两行排版：public/studio.js 把状态拆为徽标（LIVE / FULL TIME / FINAL / TIP-OFF / KICK-OFF）与副行（直播中节次时钟 / 终场 / 非当天月日），public/studio.css 新增 .st-g-sub 与 18px 胶囊样式，时间列宽调为 72/66/62/58px；实测直播卡 LIVE 与「第4节 5:16」上下两行、队名从 x=150 起不再重叠
