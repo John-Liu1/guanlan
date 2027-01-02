@@ -21,11 +21,14 @@
 - **篮球**：NBA、CBA、男篮亚洲杯、奥运男篮、FIFA 世界杯、NBA 数据榜
 - **足球**：英超、西甲、中超、德甲、欧冠、世界杯、欧洲杯
 - **NFL**：常规赛/季后赛赛程、比分、技术统计
-- 赛程按日期分组，顶部 16 天日期条 + 月历弹窗（可翻月、TODAY 回今天），每天场次数一目了然
+- 赛程按日期分组，顶部 7 天日期条（手机可左右滑动切周）+ 月历弹窗（可翻月/左右滑动换月、TODAY 回今天、跳到指定日期），每天场次数一目了然
+- **电脑端「观澜 · 转播中心 BROADCAST STUDIO」**：ON AIR 实时比分条、今日主题头图、今晚最高分球员卡、比分战报流、比赛列表（终场 / 直播中 / 开赛状态双行排版）、得分榜 / 积分榜 / 我的预约右栏
+- **我的预约**：点比赛卡片上的书签即可预约，电脑端右上角书签图标（带角标）与右栏「我的预约」面板汇总所有预约，不受日期筛选限制
 
 ### 📺 直播线路
 
-- 每个比赛自动聚合多条线路：咪咕官方、腾讯体育、88 看球、IPTV 体育频道、Twitch 主播、抖音直播、embedme 等
+- 每个比赛自动聚合多条线路：咪咕官方、腾讯体育、88 看球、IPTV 体育频道、**全网发现源**（自动抓取公开 IPTV 列表并实测）、Twitch 主播、抖音直播、embedme 等
+- 设置页可开启/关闭「自动发现全网直播源」，支持「立即搜源」并显示候选池进度与可用频道数
 - 自动实测每条线路的**可用性、清晰度、延迟**，并按「清晰度优先、延迟其次」自动选线
 - 线路以标签形式展示，点击即可切换；不可用线路灰显并注明原因
 - 低延迟播放：目标缓冲 2 秒、最大 4 秒，落后自动 1.25 倍速追赶，落后超过 8 秒自动跳回直播
@@ -45,10 +48,11 @@
 - 足球/篮球/NFL 联赛积分榜、赛季领先榜、NBA 球队排名与球员数据榜
 - **对阵图**：季后赛/淘汰赛晋级树（NBA、欧冠、世界杯、欧洲杯、奥运男篮，出现淘汰赛时自动显示）
 
-### 🎨 主题：钴蓝球场
+### 🎨 界面：桌面转播中心 + 手机钴蓝球场
 
-- 全站统一为**钴蓝球场**主题（钴蓝顶栏、Bebas Neue 刊头、蓝色日期条、橙色观看按钮、浅蓝本场之星侧栏）
-- 原「素雅 / 国风 / 赛博」三套主题与右上角主题切换按钮已移除，手机端与电脑端一致，不再保存主题偏好
+- **电脑端**：全新深色广播级「转播中心 BROADCAST STUDIO」——钴蓝球场灯光背景、Bebas Neue / Barlow Condensed 体育刊头字体、ON AIR 动效、数据卡与表格化战报；桌面与手机共用同一份数据与服务
+- **手机端**：保留并精修钴蓝球场风格（钴蓝顶栏、蓝色日期条与选中日、紧凑日历、底部移动导航），与桌面端视觉语言统一
+- 原「素雅 / 国风 / 赛博」三套主题与右上角主题切换按钮已移除，钴蓝为唯一主题
 
 ### 📱 多端
 
@@ -66,38 +70,34 @@
 
 ## 截图
 
-### 桌面端（钴蓝球场主题）
+### 电脑端 · 转播中心 BROADCAST STUDIO
 
 <table>
 <tr>
-<td width="50%"><img src="docs/shots/home-light.jpg" alt="桌面端首页"></td>
-<td width="50%"><img src="docs/shots/calendar-desktop.jpg" alt="日历弹窗"></td>
+<td width="50%"><img src="docs/shots/studio-home.jpg" alt="桌面端转播中心首页"></td>
+<td width="50%"><img src="docs/shots/studio-calendar.jpg" alt="桌面端日历弹层（不透明深钴蓝，直接点选日期）"></td>
 </tr>
 <tr>
-<td><img src="docs/shots/stats.jpg" alt="技术统计"></td>
-<td><img src="docs/shots/player.jpg" alt="直播播放器（多线路）"></td>
+<td><img src="docs/shots/studio-stats.jpg" alt="技术统计"></td>
+<td><img src="docs/shots/studio-player.jpg" alt="直播播放器（多线路）"></td>
 </tr>
 </table>
-
-<p align="center"><img src="docs/shots/bracket.jpg" width="88%" alt="淘汰赛对阵图"></p>
 
 ### 手机端
 
 <table>
 <tr>
 <td width="32%"><img src="docs/shots/mobile-home.jpg" alt="手机端赛程"></td>
-<td width="32%"><img src="docs/shots/mobile-calendar.jpg" alt="手机端日历"></td>
+<td width="32%"><img src="docs/shots/mobile-calendar.jpg" alt="手机端日历（左右滑动换月）"></td>
 <td width="32%"><img src="docs/shots/mobile-stats.jpg" alt="手机端技术统计"></td>
 </tr>
 </table>
-
----
 
 ## 下载与安装
 
 ### Windows 桌面端
 
-1. 打开 [Releases](https://github.com/John-Liu1/guanlan/releases/latest) 下载 `Guanlan-Setup.exe`（约 141 MB）
+1. 打开 [Releases](https://github.com/John-Liu1/guanlan/releases/latest) 下载 `Guanlan-Setup.exe`（约 156 MB）
 2. 双击运行安装向导 → 选择安装目录（默认 `%LOCALAPPDATA%\Programs\Guanlan`）→ 可选「创建桌面快捷方式」「安装后启动」
 3. 安装完成后桌面出现 **观澜** 图标，双击即用
 4. 卸载：系统「设置 → 应用 → 观澜 → 卸载」，或运行安装目录下的「卸载观澜.cmd」
@@ -107,11 +107,11 @@
 
 ### Android 手机端
 
-1. 打开 [Releases](https://github.com/John-Liu1/guanlan/releases/latest) 下载 `Guanlan-Android.apk`（约 118 MB）
+1. 打开 [Releases](https://github.com/John-Liu1/guanlan/releases/latest) 下载 `Guanlan-Android.apk`（约 132 MB）
 2. 手机浏览器下载后点击安装；如提示「禁止安装未知应用」，在系统设置里给浏览器开「安装未知应用」权限
 3. 打开 **观澜**，第一次启动会解压内置服务（几秒），随后直接进入首页，无需电脑、无需配置
 
-> 系统要求：Android 11 及以上（arm64 / x86_64）。内置服务默认地址 `http://127.0.0.1:5178`。
+> 系统要求：Android 11 及以上（arm64）。内置服务默认地址 `http://127.0.0.1:5178`。
 > 右上角 ⚙ 打开设置：可改服务器地址（比如指向电脑或公网隧道）、手动检查更新、恢复内置服务。
 
 ### 网页端 / 服务器
@@ -234,9 +234,9 @@ A：设环境变量 `PORT=8899` 后重新启动服务，或关闭占用端口的
 └──────────────────────────────────────────────────┘
 ```
 
-- **服务端**：单文件 `server.mjs`（Node 24，ESM，仅用 `node:*` 内置模块）+ `bracket.mjs`（淘汰赛推演）
+- **服务端**：单文件 `server.mjs`（Node 24，ESM，仅用 `node:*` 内置模块）+ `bracket.mjs`（淘汰赛推演）+ `lib/`（发现源 `discover.mjs`、设置 `settings.mjs` 等）
 - **前端**：原生 JS/CSS（无构建步骤）；`public/vendor/hls.min.js` 本地加载
-- **主题**：唯一主题钴蓝球场：`tokens.css` 变量 + `design.css` + `cobalt.css` + `motion.css`
+- **前端**：`public/app.js`（手机端 + 数据逻辑）、`public/studio.js` + `public/studio.css`（电脑端转播中心，≥721px 生效）、`cobalt.css` / `design.css` / `motion.css`
 - **桌面端**：Electron 43，`desktop/main.js` 负责启动内置服务、窗口、更新与退出
 - **Android**：原生 Java WebView 壳，`libnode.so`（nodejs-mobile）跑同一份 `server.mjs`，通过 `http://127.0.0.1:5178` 访问
 - **安装器**：`desktop/custom-installer/installer.cs`（C# WinForms 单文件安装向导，自解压 payload、写快捷方式与卸载注册表）
@@ -290,6 +290,7 @@ pwsh -File android/build_apk.ps1 -Version 1.2.x   # 输出 android/Guanlan-x.y.x
 
 | 版本 | 内容 |
 | --- | --- |
+| 1.3.5 / Android 1.4.13 | 日历弹层改为不透明深钴蓝并挂到 body 固定层（修复被比赛列表半透明背景叠字看不清、桌面弹层溢出视口）；移除右栏「接下来 UP NEXT」板块；README 截图全部换新（转播中心 / 新日历 / 手机端），Android 同步最新前端 |
 | 1.3.4 / Android 1.4.12 | 转播中心直播卡状态两行排版（修复 LIVE/节次/队名重叠）；内置全网公开直播源发现（7 个公开列表→实测可用频道→按 NBA/足球/NFL 补充候选线路，设置页开关+立即搜源）；后台网络超时不再导致服务退出 |
 | 1.3.3 / Android 1.4.11 | 换日期与本场之星提速：完场比赛直接取 ESPN 记分牌 leaders（不再逐场 /api/box）；/api/day 缓存+合并、scoreboard 并行；赛季领先者并行拉取与预热；前端日期内存缓存、本场之星并发 8 |
 | 1.3.2 / Android 1.4.10 | 修复手机端日期条点不动（按下不再提前捕获指针，仅横向拖动后才接管手势）；点日期、箭头、整周滑动切换正常 |
