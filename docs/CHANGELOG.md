@@ -1,8 +1,14 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.7 / Android 1.4.15。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.8 / Android 1.4.16。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.8 / Android 1.4.16（2027-01-02）
+
+- 根因：positionCalPop 打开后缓存位置（calState.pos && !recalc 直接返回），页面滚动时浮层停在原视口坐标，用户滚动后日期条与比赛列表移到日历上方，看起来「日历掉到了战报下面」；日历本身背景 rgb(14,26,46) 不透明
+- 修复 public/app.js：去掉位置缓存，每次调用都按 #m-month-btn 的 getBoundingClientRect() 重算；新增 rAF 节流的 window scroll 监听实时调用 positionCalPop；按钮滚出视口（bottom<0 或 top>vh）时 calOpen(false) 自动收起；top 始终为按钮 bottom+8，超出底部视口改 maxHeight+内部滚动，仍不翻面
+- 验证：node --check；CDP 1440×1000 滚动 +120：btnBottom 338→popTop 346 gap 8；滚 −80：btnBottom 418→popTop 426 gap 8；按钮滚出视口自动 hidden；390×844 滚动 +160：btnBottom 110→popTop 118 gap 8；scripts/check.mjs 新增滚动跟随断言 ALL CHECKS PASSED
+- 构建：桌面 1.3.8 安装包 163693056 B（sha256 2047e4afa60d193807f58543304287dfb90df677bc89d616c123a2f5238dc0a8，payload-1.3.8.zip 163538291 B，静默安装 _t138 INSTALL_OK 132 文件，安装目录 app.js 含滚动跟随代码）；Android 1.4.16（versionCode 39，138683784 B，sha256 4ca3d836acea8e61ecf16c38e28ed3f619b755dcedd4cd8111e7aead7e2513e6，v3 签名通过，APK assets/public/app.js 含 calScrollRaf/同步跟随月份按钮）
 ## 1.3.7 / Android 1.4.15（2027-01-02）
 
 - 转播中心实时化：studio.js 新增 bestBasketLeaderFromGames / sameHeroStar / paintHeroStar / refreshHeroLive；renderStudio 签名加入各场 leaders.points；同签名轮询也会刷新头部读数与「今晚最高分」球员卡；loadHeroStar 在比分/leader 变化时重新取数（同分时也更新 name/value）
