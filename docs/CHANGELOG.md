@@ -1,8 +1,18 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.8 / Android 1.4.16。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.9 / Android 1.4.17。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.9 / Android 1.4.17（2027-01-02）
+
+- 预约提醒（public/app.js）：checkReminders 改为 async，轮询所有预约对应的 /api/day（remindDayCache 20s 缓存），仅 gameStateOf(g)==="in" 时按 GL.reminded 提醒一次；不再因 in/post/过期自动删除 GL.reserves，仅 post 时取消安卓本地提醒；CDP 验证提醒一次 + 预约保留 + post 仍保留。
+- Android 画中画：.v-tools 新增 #pip-btn（仅 GuanlanNative.enterPip 存在时显示），点击先退页面内全屏再调原生 enterPip；MainActivity 在 setPlaying/setRecording 时 setAutoEnterEnabled(isPlaying && !isRecording)，onPictureInPictureModeChanged 通知页面 __glPipMode 切换 html.pip-mode（只留视频铺满）；onPause/onResume 在播放/录屏/画中画期间不暂停 WebView；foreground 播放通知保活保留。CDP（390×844 + 桥桩）验证按钮可见、pip-mode 铺满且隐藏工具栏、点击触发 enterPip。
+- Android 投屏：CastHelper.java 新增 SSDP 发现 MediaRenderer + AVTransport SetAVTransportURI/Play；Bridge.castStart(path,title) 搜索同 Wi-Fi 设备，多设备弹窗选择；媒体地址为 http://<手机IP>:5178/api/hls?u=...；bridge.cpp 设置 GL_BIND=0.0.0.0 后重编 nodebridge.so；Manifest 加 ACCESS_WIFI_STATE/CHANGE_WIFI_MULTICAST_STATE。
+- IPTV 淘汰与自愈（server.mjs）：iptvStats 记录频道 ok/fail/streak，连续失败 ≥2 或成功率 <35% 进入 30 分钟隔离，iptvChannelSources 跳过隔离频道；每 20 分钟 maintainIptv 全量探活，成功自动解封；频道列表超 2h 强制重抓；可用率 <35% 触发 discovery.refreshIfStale 补位。/api/iptv 暴露 quarantine/maintain；以 GL_IPTV_MAINTAIN_MS=60000 实测两轮后 10/20 频道隔离、日志 maintain 10/20 quarantined=10。
+- 线路质量自学习（lib/lines.mjs + server.mjs）：新增 lineFeatureOf（via|hostname 跨场键）、recordProbe、__global 全局档案（500 次减半）、lineRate 贝叶斯（全局先验 + 单场平滑）；probeAndOrder 每次实测及发现源 probed 候选都计入，排序 learnScore=成功率*1.2 + 画质分/2e7 + 来源rank*0.03 - 耗时*0.08 + tier*0.005；单测 8 次成功后线路线路 rate 0.944、失败线 0.056，跨场先验 0.833/0.167；/api/streams 实测 6 条发现源写入统计。
+- 安装器清理：installer.cs 新增 CleanOldInstall，在解压前删除 resources\server\public 与 resources\server\lib 整目录及 server 目录 *.bak/*.old/*.tmp，保留 GuanlanData 与 cache；静默安装 _t139 实测旧 old-ink.css/old-cyber.mjs/server.mjs.bak 被清、keep.txt 与 cache 保留、INSTALL_OK 134 文件。
+- 代码签名：使用自签名代码签名证书 CN=Guanlan（RSA3072/SHA256，5 年，thumbprint BCA2A9FE…2EE2，私钥签名用 PFX 存 signing/，公钥证书 signing/guanlan-codesign.cer 随安装目录附带）由 signtool 对 GuanlanCore.exe、观澜.exe、观澜安装程序.exe 做 Authenticode 签名（Get-AuthenticodeSignature 均显示签名者 CN=Guanlan，链因自签名未受信任显示 UnknownError，需信任 .cer 后变 Valid）；Android APK 继续使用 guanlan.jks v3 签名。
+- 构建：桌面 1.3.9 安装程序 163,704,128 B（sha256 b52afcc9406c40af8d0106775a471430856adac380e42fbf2b21a5df40d9d431，payload-1.3.9.zip 163546868 B）；Android 1.4.17（versionCode 40，versionName 1.4.17，138,691,976 B，sha256 f1ce10f5a45d975ea2f5f20b03da4fb3931a54a86c1e4ddb9720547a45ea2310，v3 签名通过；APP_VER 16，assets 含 __glPipMode/__glCastResult/CastHelper/nodebridge GL_BIND）；scripts/check.mjs ALL CHECKS PASSED
 ## 1.3.8 / Android 1.4.16（2027-01-02）
 
 - 根因：positionCalPop 打开后缓存位置（calState.pos && !recalc 直接返回），页面滚动时浮层停在原视口坐标，用户滚动后日期条与比赛列表移到日历上方，看起来「日历掉到了战报下面」；日历本身背景 rgb(14,26,46) 不透明
