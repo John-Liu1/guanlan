@@ -1,8 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.6 / Android 1.4.14。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.7 / Android 1.4.15。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.7 / Android 1.4.15（2027-01-02）
+
+- 转播中心实时化：studio.js 新增 bestBasketLeaderFromGames / sameHeroStar / paintHeroStar / refreshHeroLive；renderStudio 签名加入各场 leaders.points；同签名轮询也会刷新头部读数与「今晚最高分」球员卡；loadHeroStar 在比分/leader 变化时重新取数（同分时也更新 name/value）
+- 修复 heroStarHtml 无头像时 return 空串导致整张英雄卡消失的问题，改为无头像兜底卡；篮球直接采用各场 leaders 最高分，无需等待 box 慢请求
+- 日历弹层：positionCalPop 去掉上翻逻辑，始终 top = 按钮 bottom + 8；超出视口时内部滚动，仍 fixed 挂 body、滚动页面不移动；缓存位置翻月不跳
+- 验证：node --check 通过；CDP 模拟比分与 leaders 变化 400ms 内读数/球员卡更新（无头像 TEST STAR、同分 88 分换人）；桌面 1440×900 日历 btnBottom 605→popTop 613；手机 390×844 btnBottom 90→popTop 98，滚动后 top 不变；scripts/check.mjs 新增 3 条断言全部 PASSED
+- 构建：桌面 1.3.7 安装包 163692544 B（sha256 6b063b2e09f392daaac96a8e7a4c6397f22d74e24bcfea16aa2dc4397ae26e9e，payload-1.3.7.zip 163538063 B，静默安装 _t137 INSTALL_OK 132 文件，APP_VERSION=1.3.7）；Android 1.4.15（versionCode 38，138683784 B，sha256 b434ab777295b8e0780eb00b89f5ea3c83af9fed437b9a11bb822d46748cb125，v3 签名通过，APK assets 含最新 studio.js/app.js/version.mjs）
 ## 1.3.6 / Android 1.4.14（2027-01-02）
 
 - 日历固定方式调整（用户要求：日历点开后固定在原地，但页面可以自由滑动）：calMountForViewport 不再切换 html/body 的 cal-lock（滚动锁移除），日历本身仍 fixed 挂在 body 顶层
