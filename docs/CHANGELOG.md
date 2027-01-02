@@ -1,8 +1,15 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.5 / Android 1.4.13。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.6 / Android 1.4.14。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.6 / Android 1.4.14（2027-01-02）
+
+- 日历固定方式调整（用户要求：日历点开后固定在原地，但页面可以自由滑动）：calMountForViewport 不再切换 html/body 的 cal-lock（滚动锁移除），日历本身仍 fixed 挂在 body 顶层
+- positionCalPop 新增坐标锚定：打开时按真实网格高度定位一次并记录 calState.pos；renderCalendar 在翻月/异步加载完成后的重绘沿用同一 left/top/width，不再重新按按钮位置计算导致页面滚动后日历跳位；窗口 resize 才重算（positionCalPop(true)）
+- 定位时序修正：calOpen 先同步渲染月份网格（loadCalendar → renderCalendar）再定位，避免打开瞬间弹层无内容量到空高度、按钮贴近视口底部时被压成 160px 窄条
+- CDP 实测（1440×900 / 390×844）：打开后 page wheel 与手机触摸上滑均使 scrollY 0→325/400/640，同时弹层 top/left 保持不变（桌面 top235 h558、手机 top278 h377），&lt;html&gt;/&lt;body&gt; 无 cal-lock，overflow visible；翻月后位置不变（高度随月份 490/336 变化）；node --check 通过
+- 构建：桌面 1.3.6 安装包 163691520 B（sha256 bc8d0efc781748c5735805a2d922ae706238ec6fea0e130c3c7e89984e3433dc，payload-1.3.6.zip 163537205 B，静默安装 _t136 INSTALL_OK 132 文件，APP_VERSION=1.3.6）；Android 1.4.14（versionCode 37，138679688 B，sha256 6453ad839d9a4cc7b0254a2977f69c973e18584da76e5293820944960bc7490a，v3 签名通过，APK assets 含最新 app.js 与 version.mjs）
 ## 1.3.5 / Android 1.4.13（2027-01-02）
 
 - 日历弹层可读性修复：根因是桌面 .s-deck 的 transform 动画形成层叠上下文，日历（z-index 400）被后绘制的半透明比赛列表叠住；改为所有宽度都 append 到 document.body、position:fixed、z-index:600、纯色 #0E1A2E 不透明背景、去掉 backdrop-filter，并在 positionCalPop 里按月份按钮位置夹紧到视口内（放不下时上翻或内部滚动）；实测 1440×1000 深色不透明、中心命中 BUTTON.mc-cell、390×844 移动端 rect [10,278,340,377] 正常
