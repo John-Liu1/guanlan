@@ -1,8 +1,17 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.2 / Android 1.4.10。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.3 / Android 1.4.11。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.3 / Android 1.4.11（2027-01-02）
+
+- 提速「换日期数据更新慢 / 本场之星加载中…」：ESPN NBA scoreboard 每个 competitor 自带 leaders（points/rebounds/assists/rating），server.mjs espnScoreboard 新增 compactLeaders 提取（name/short/headshot/jersey/pos/display/value；headshot 兼容字符串 URL），buildDay 的 NBA 历史与窗口内场次直接带 leaders 字段
+- public/app.js loadLeaders：非赛前 NBA 若有 g.leaders 立即用 scoreboard 本场领先者生成「本场之星」卡（得分/篮板/助攻），不再对每场 fetch /api/box；只对无 leaders 的赛事（英超/足球、CBA 等）保留原 box 路径；fillLeaders 并发 worker 4→8
+- public/studio.js loadHeroStar：NBA 有 leaders 时直接从各场 points 最高者选头图球星（paintStar 同步更新头像/球衣/得分读数/球队与队友数据），不看 /api/box 脸色
+- server.mjs：/api/day 增加 dayCache/dayInflight（历史 600s、今天 8s、未来 60s，并发合并）；buildDay NBA 的 [-1,0,1] scoreboard 改 Promise.all；/api/box 对 nba-<id> 直取 event id（跳过三天扫描）并去掉冗余 espnEventMeta 预请求；espnBox 缓存按状态 post 30 分钟 / in 3 秒；teamSeasonLeader 的 athlete 与 statistics 改 Promise.all；新增 prewarmNbaTeamLeaders（启动 700ms 后先热当天出战球队并发 10，1.8s 后其余球队后台并发 4）；reqText 统一 fetch（无缓存 getJson 并发去重）
+- public/app.js：dayMem 内存缓存（已看日期切回立即渲染旧数据并后台静默刷新，最多 60 条）；无缓存时显示 4 个骨架并通知 studioPending
+- 验证（dev server 本地 CDP 1440×900）：首次 2027-01-02 待开赛 6 场 firstRows/allStars 2876ms（改前 6860ms）；切 2026-12-26 rows/allStars 1033ms（改前 5331ms），无 /api/box 请求，stars 显示真实球员（Victor Wembanyama 马刺 #1 F 41分 13板 9助 等）；连续切 2027-01-03（pre 10 场）482/569ms、2026-12-27（post 8 场）497/497ms、2027-01-04（pre）89/89ms、2026-12-24（post 15 场）1681/1681ms、回切 12-26 93/93ms；/api/day?key=nba&date=2026-12-26 5 场全部带 leaders；`node scripts/check.mjs` ALL CHECKS PASSED
+- 构建：桌面 1.3.3 安装包 163681280 B（sha256 160afbe06150d99e0e7cd713aac392fed965ca70ab7688b2bda220fa586c26fa，payload-1.3.3.zip 163526972 B，asar 167126 B，服务端 lib/version.mjs=1.3.3，静默安装 _t133 INSTALL_OK 131 文件）；Android 1.4.11（versionCode 34，138667331 B，sha256 cdfe459080da4f1283791d493a22b5fd0dd060af60b0435d84843bb9c84f577d，v3 签名通过；APK assets/public/studio.js 含 const paintStar / g.leaders）
 ## 1.3.2 / Android 1.4.10（2027-01-02）
 
 - 修复手机端日期条（周日期条）点不动：initDateSwipe 在 pointerdown 时调用 wrap.setPointerCapture，导致随后的 pointerup/click 被重定向到外层 .m-week-wrap，按钮自身的 click 不触发；改为按下只记录起点，只有 pointermove 横向位移 >7px 且明显横向时才 setPointerCapture 并 preventDefault，pointerup/pointercancel 监听移到 window
