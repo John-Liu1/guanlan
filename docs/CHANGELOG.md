@@ -1,8 +1,16 @@
 # 观澜 GUANLAN · 更新日志 / CHANGELOG
 
-> 观天下赛事，览竞技风云。当前版本：桌面 1.3.3 / Android 1.4.11。发布页：https://github.com/John-Liu1/guanlan/releases
+> 观天下赛事，览竞技风云。当前版本：桌面 1.3.4 / Android 1.4.12。发布页：https://github.com/John-Liu1/guanlan/releases
 
 
+## 1.3.4 / Android 1.4.12（2027-01-02）
+
+- 转播中心直播卡状态两行排版：public/studio.js 把状态拆为徽标（LIVE / FULL TIME / FINAL / TIP-OFF / KICK-OFF）与副行（直播中节次时钟 / 终场 / 非当天月日），public/studio.css 新增 .st-g-sub 与 18px 胶囊样式，时间列宽调为 72/66/62/58px；实测直播卡 LIVE 与「第4节 5:16」上下两行、队名从 x=150 起不再重叠
+- 新增 lib/discover.mjs（createDiscovery）：抓取 7 个公开 IPTV 列表（iptv-org sports/cn/zho、jsDelivr us/uk、fanmingming ipv6、vbskycn iptv4），parseM3u 取最后一逗号后的频道名，discoverTags 只用频道名分类（排除高尔夫/掷沙包/钓鱼等冷门项目），合并同名 URL 后按优先级取最多 110 个频道 × 3 地址，并发 12 做 probe + iptvSpeedCheck，按画质/码率/耗时打分落盘 cache/discovered.json
+- server.mjs：resolveGame 在官方/88看球/IPTV 之外接入 discovery.sourcesFor(meta,{limit:6})（NFL 按转播商匹配，NBA/足球按频道名相关度优选），新增 GET/POST /api/discover；lib/settings.mjs 增 discover:true；lib/ext-routes.mjs /api/settings 与 /api/diag 接入；监听后 12s 检查过期候选池并每小时检查；进程级记录 unhandledRejection/uncaughtException 不再因后台网络超时退出
+- 前端：public/index.html 设置弹层新增「自动发现全网直播源（公开 IPTV 列表）」#set-discover、#btn-discover-refresh「立即搜源」、#set-discover-status；public/app.js 新增 refreshDiscoverStatus 轮询、保存时提交 discover、诊断显示发现源状态
+- 验证：本机 POST /api/discover {action:"refresh",maxChannels:110} 67.7s 完成 → 7 列表 6 成功，found 260，tested 110（112 地址），可用 40 个（噪声频道 0）；/api/streams?id=tc-100000-10022600486&force=1 返回 6 条发现源候选全部 ok（beIN SPORTS XTRA 1080p 12395kbps 765ms、beIN SPORTS XTRA en Espanol 1080p、ESPNU HD 1080p、ESPN HD 1080p、ESPN 2 HD 1080p、ESPN 720p）；设置 discover 关/开接口与状态同步正确；node scripts/check.mjs ALL CHECKS PASSED
+- 构建：桌面 1.3.4 安装包 163691008 B（sha256 b441497d04174a6f5ad7dc3ba0d59420cd4f0858bab04310c0d8b80a793152ef，payload-1.3.4.zip 163536437 B，lib/version.mjs APP_VERSION=1.3.4，静默安装 _t134 INSTALL_OK 132 文件）；Android 1.4.12（versionCode 35，138679688 B，sha256 bdd24518bdba9743e370121a2c6061434a651ab44d75525a470197e4012d9a87，v3 签名通过；APK assets/lib/discover.mjs 含 let out 与 lastIndexOf 修正）
 ## 1.3.3 / Android 1.4.11（2027-01-02）
 
 - 提速「换日期数据更新慢 / 本场之星加载中…」：ESPN NBA scoreboard 每个 competitor 自带 leaders（points/rebounds/assists/rating），server.mjs espnScoreboard 新增 compactLeaders 提取（name/short/headshot/jersey/pos/display/value；headshot 兼容字符串 URL），buildDay 的 NBA 历史与窗口内场次直接带 leaders 字段
